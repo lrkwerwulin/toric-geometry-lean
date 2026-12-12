@@ -4,6 +4,7 @@
 
 > [!WARNING]
 > **This repository has received no human review.**
+> GPT-6.1 Sol, GPT-6.2 Astra, and GPT-6.3 Astra produced this work and checked their own output.
 
 This project builds on [Lean 4](https://github.com/leanprover/lean4) and [Mathlib](https://github.com/leanprover-community/mathlib4). Some modules include or adapt code from [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks). See [sources and credits](SOURCES.md) for the individual files.
 

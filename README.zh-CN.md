@@ -4,6 +4,7 @@
 
 > [!WARNING]
 > **本仓库完全未经人工审查。**
+> 本项目由 GPT-6.1 Sol、GPT-6.2 Astra 和 GPT-6.3 Astra 制作并自行检验。
 
 本项目基于 [Lean 4](https://github.com/leanprover/lean4) 和 [Mathlib](https://github.com/leanprover-community/mathlib4) 构建，部分模块直接采用或改编了 [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) 的代码。具体文件见[来源与致谢](SOURCES.md)。
 
