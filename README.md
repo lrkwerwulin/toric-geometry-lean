@@ -1,6 +1,6 @@
 # Toric Geometry in Lean 4
 
-[中文介绍](README.zh-CN.md) · [Module index](docs/MODULES.md) · [Sources and credits](SOURCES.md)
+[中文介绍](README.zh-CN.md) · [Module index](docs/MODULES.md) · [Sources and credits](SOURCES.md) · [Related projects](#related-projects)
 
 > [!WARNING]
 > **This repository has received no human review.**
@@ -48,6 +48,24 @@ import Toric.Saturation
 ## What the build covers
 
 `import Toric` loads `Toric.FullBook`. Its transitive closure contains 425 local modules including `Toric.FullBook` itself. Each of those source files matched a successful per-module compiler record at publication. That is historical, source-level evidence. The module index separates these files from additional modules, including the [earlier affine entry](Toric/AffineEntry.lean). A clean checkout build and an independent mathematical review are separate checks.
+
+## Related projects
+
+| Project | Connection to this repository |
+| --- | --- |
+| [Tau Ceti (TC)](https://github.com/TauCetiProject/TauCeti) | Its [toric geometry library](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Geometry/Toric) covers cones, fans and toric varieties. See the two proposed contributions below. |
+| [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) | Selected Lean code for graded quotients, depth and sheaves is used or adapted here. [Sources and credits](SOURCES.md) lists the files, revision and license. |
+| [The Stacks Project](https://stacks.math.columbia.edu/) | Mathematical reference for commutative algebra and algebraic geometry. |
+| [YaelDillies/toric](https://github.com/YaelDillies/toric) · [Formal Frontier](https://github.com/FormalFrontier/toric-ideals) · [Bondal–Thomsen](https://github.com/AxiomMath/BondalThomsen) | Independent Lean projects on toric varieties, toric ideals and exceptional collections, respectively. |
+
+### Contributions proposed to Tau Ceti
+
+Both pull requests address [§2.2 of the Gröbner geometry roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/e792e2a93c885eb3cdbe1d0f856785bee7721cdc/TauCetiRoadmap/GroebnerGeometry/README.md#L403-L419). They use Tau Ceti's own definitions. This repository builds independently of Tau Ceti.
+
+| Local starting point | Tau Ceti pull request |
+| --- | --- |
+| [Semigroup presentations](Toric/Presentation.lean) | [#58781](https://github.com/TauCetiProject/TauCeti/pull/58781) shows how monomial substitutions induce maps between quotients by toric ideals. |
+| [Monomial localization](Toric/Localization.lean) | [#58783](https://github.com/TauCetiProject/TauCeti/pull/58783) extends semigroup maps to the algebras of the groups they generate. |
 
 ## Contributing
 
