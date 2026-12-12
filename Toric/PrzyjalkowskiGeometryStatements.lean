@@ -1,0 +1,295 @@
+module
+
+public import Toric.PrzyjalkowskiPeriodStatements
+public import Toric.GlobalDifferentialStatements
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Birational.Birational
+
+/-!
+# Geometric meaning of a Laurent potential and its compactifications
+
+All spaces and arrows below are actual `Scheme`s and morphisms.  A statement
+definition records an unproved proposition; it does not install an axiom.
+The canonical sheaf is the top exterior power of the relative differential
+sheaf already constructed in the local project.  This module does not silently
+replace the Calabi--Yau condition by an uninterpreted predicate.
+-/
+
+@[expose] public noncomputable section
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Toric.PrzyjalkowskiGeometryStatements
+
+open PrzyjalkowskiPeriodStatements GlobalDifferentialStatements
+
+universe u
+variable {k : Type u} [CommRing k] {n : ℕ}
+
+/--
+[source] Mathlib401d
+[locator] AlgebraicGeometry.Spec; Przyjalkowski2018v2, III before Definition 3.5
+[relation] Actual affine line over the coefficient ring.
+[status] definition
+[scope] Arbitrary commutative coefficient ring.
+-/
+abbrev affineLine (k : Type u) [CommRing k] : Scheme.{u} :=
+  Spec (CommRingCat.of (Polynomial k))
+
+/--
+[source] Mathlib401d
+[locator] AlgebraicGeometry.Spec.map; Polynomial.algebraMap
+[relation] Structural morphism of the affine line.
+[status] definition
+[scope] Arbitrary commutative coefficient ring.
+-/
+def affineLineStructureMap (k : Type u) [CommRing k] :
+    affineLine k ⟶ Spec (CommRingCat.of k) :=
+  Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))
+
+/--
+[source] ToricLocal20261125
+[locator] LaurentPolynomialStatements.LaurentAlgebra
+[relation] Spectrum of the already defined multivariable Laurent algebra.
+[status] definition
+[scope] Split algebraic torus; no analytic topology is substituted.
+-/
+abbrev laurentTorusScheme (k : Type u) [CommRing k] (n : ℕ) : Scheme.{u} :=
+  Spec (CommRingCat.of (LaurentAlgebra k n))
+
+/--
+[source] Mathlib401d
+[locator] AlgebraicGeometry.Spec.map
+[relation] Structural morphism of the split torus.
+[status] definition
+[scope] Arbitrary rank, including zero.
+-/
+def laurentTorusStructureMap (k : Type u) [CommRing k] (n : ℕ) :
+    laurentTorusScheme k n ⟶ Spec (CommRingCat.of k) :=
+  Spec.map (CommRingCat.ofHom (algebraMap k (LaurentAlgebra k n)))
+
+/--
+[source] Przyjalkowski2018v2
+[locator] III, Laurent polynomial as a map from the torus to the affine line
+[relation] Ring homomorphism sending the affine parameter to the potential.
+[status] definition
+[scope] Uses Polynomial.aeval, hence is an actual algebra homomorphism.
+-/
+def laurentPotentialRingHom (f : LaurentAlgebra k n) :
+    Polynomial k →ₐ[k] LaurentAlgebra k n :=
+  Polynomial.aeval f
+
+/--
+[source] Przyjalkowski2018v2
+[locator] Definition 3.5, Calabi--Yau condition
+[relation] Contravariant spectrum of the potential algebra homomorphism.
+[status] definition
+[scope] Scheme morphism over the coefficient ring.
+-/
+def laurentPotentialMorphism (f : LaurentAlgebra k n) :
+    laurentTorusScheme k n ⟶ affineLine k :=
+  Spec.map (CommRingCat.ofHom (laurentPotentialRingHom f).toRingHom)
+
+/--
+[source] ToricLocal20261125
+[locator] LaurentPolynomialStatements.evaluateLaurent
+[relation] Actual rational point induced by Laurent evaluation.
+[status] definition
+[scope] Coordinates are units in the coefficient ring.
+-/
+def laurentTorusPoint (t : Torus k n) :
+    Spec (CommRingCat.of k) ⟶ laurentTorusScheme k n :=
+  Spec.map (CommRingCat.ofHom (evaluateLaurent t).toRingHom)
+
+/--
+[source] Mathlib401d
+[locator] Polynomial.evalRingHom; AlgebraicGeometry.Spec.map
+[relation] Rational point of the affine line.
+[status] definition
+[scope] Arbitrary coefficient c.
+-/
+def affineLinePoint (c : k) : Spec (CommRingCat.of k) ⟶ affineLine k :=
+  Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom c))
+
+/--
+[source] Stacks01JO
+[locator] Definition 26.17.1
+[relation] Scheme-theoretic fiber over a specified rational point.
+[status] definition
+[scope] Retains nilpotents and multiplicities.
+-/
+def rationalFiber {Y : Scheme.{u}} (w : Y ⟶ affineLine k) (c : k) : Scheme.{u} :=
+  pullback w (affineLinePoint c)
+
+/--
+[source] Stacks01JO
+[locator] Definition 26.17.1, second projection
+[relation] Canonical coefficient-field structure on the rational fiber.
+[status] definition
+[scope] No choice of a fiberwise isomorphism.
+-/
+def rationalFiberStructureMap {Y : Scheme.{u}} (w : Y ⟶ affineLine k) (c : k) :
+    rationalFiber w c ⟶ Spec (CommRingCat.of k) :=
+  pullback.snd w (affineLinePoint c)
+
+/--
+[source] Stacks01JQ
+[locator] Lemma 26.17.2, affine fiber products
+[relation] Principal equation for a level of a Laurent potential.
+[status] definition
+[scope] The ideal is generated by f-c.
+-/
+def laurentLevelIdeal (f : LaurentAlgebra k n) (c : k) : Ideal (LaurentAlgebra k n) :=
+  Ideal.span {f - algebraMap k (LaurentAlgebra k n) c}
+
+/--
+[source] Stacks01JQ
+[locator] Lemma 26.17.2, specialization of affine base change
+[relation] Spectrum of the level equation quotient.
+[status] definition
+[scope] Nonreduced level schemes are allowed.
+-/
+def laurentLevelScheme (f : LaurentAlgebra k n) (c : k) : Scheme.{u} :=
+  Spec (CommRingCat.of (LaurentAlgebra k n ⧸ laurentLevelIdeal f c))
+
+/--
+[source] Mathlib401d
+[locator] Ideal.Quotient; AlgebraicGeometry.Spec.map
+[relation] Structural morphism of the quotient presentation of a fiber.
+[status] definition
+[scope] Actual induced algebra structure on the quotient.
+-/
+def laurentLevelStructureMap (f : LaurentAlgebra k n) (c : k) :
+    laurentLevelScheme f c ⟶ Spec (CommRingCat.of k) :=
+  Spec.map (CommRingCat.ofHom
+    (algebraMap k (LaurentAlgebra k n ⧸ laurentLevelIdeal f c)))
+
+/--
+[source] Mathlib401d
+[locator] Polynomial.aeval_X
+[relation] Well-definedness check for the potential convention.
+[status] statement
+[scope] Unproved target, not a new axiom.
+-/
+def potentialParameterPullbackStatement (f : LaurentAlgebra k n) : Prop :=
+  laurentPotentialRingHom f Polynomial.X = f
+
+/--
+[source] Mathlib401d
+[locator] AlgebraicGeometry.Spec.map_comp; Polynomial.aeval
+[relation] The potential is a morphism over the coefficient ring.
+[status] statement
+[scope] Unproved compatibility target.
+-/
+def potentialStructureMapStatement (f : LaurentAlgebra k n) : Prop :=
+  laurentPotentialMorphism f ≫ affineLineStructureMap k = laurentTorusStructureMap k n
+
+/--
+[source] ToricLocal20261125
+[locator] LaurentPolynomialStatements.evaluateLaurent
+[relation] Scheme evaluation agrees with the Laurent evaluation already used by periods.
+[status] statement
+[scope] Rational points with invertible coordinates.
+-/
+def potentialPointEvaluationStatement (f : LaurentAlgebra k n) (t : Torus k n) : Prop :=
+  laurentTorusPoint t ≫ laurentPotentialMorphism f = affineLinePoint (evaluateLaurent t f)
+
+/--
+[source] Stacks01JQ
+[locator] Lemma 26.17.2
+[relation] Identifies the categorical fiber with Spec of the level equation quotient.
+[status] statement
+[scope] Isomorphism explicitly required to commute with coefficient structure maps.
+-/
+def rationalFiberQuotientStatement (f : LaurentAlgebra k n) (c : k) : Prop :=
+  ∃ i : rationalFiber (laurentPotentialMorphism f) c ≅ laurentLevelScheme f c,
+    i.hom ≫ laurentLevelStructureMap f c =
+      rationalFiberStructureMap (laurentPotentialMorphism f) c
+
+/--
+[source] Przyjalkowski2018v2; Stacks0F41
+[locator] Definition 3.5, Calabi--Yau condition; Theorem 38.33.8
+[relation] Relative compactification of the actual torus potential.
+[status] definition
+[scope] Properness is relative to A1; the total space need not be proper over C.
+-/
+structure RelativeCompactification (f : LaurentAlgebra ℂ n) where
+  totalSpace : Scheme.{0}
+  extension : totalSpace ⟶ affineLine ℂ
+  torusInclusion : laurentTorusScheme ℂ n ⟶ totalSpace
+  isOpenImmersion : IsOpenImmersion torusInclusion
+  dense : DenseRange torusInclusion
+  commutes : torusInclusion ≫ extension = laurentPotentialMorphism f
+  proper : IsProper extension
+
+/--
+[source] Mathlib401d
+[locator] CategoryTheory.CategoryStruct.comp
+[relation] Structural morphism of a relative compactification.
+[status] definition
+[scope] Composes the extension with the affine-line structure map.
+-/
+def compactificationStructureMap {f : LaurentAlgebra ℂ n}
+    (C : RelativeCompactification f) : C.totalSpace ⟶ Spec (CommRingCat.of ℂ) :=
+  C.extension ≫ affineLineStructureMap ℂ
+
+/--
+[source] Przyjalkowski2018v2; ToricLocal20261125
+[locator] Definition 3.5, Calabi--Yau condition; GlobalDifferentialStatements.relativeFormsSheaf
+[relation] Smooth nonproper integral total space with trivial top differential sheaf.
+[status] definition
+[scope] Algebraic interpretation over C; no analytic or Hodge condition is hidden.
+-/
+def IsCalabiYauCompactification {f : LaurentAlgebra ℂ n}
+    (C : RelativeCompactification f) : Prop :=
+  IsIntegral C.totalSpace ∧
+    SmoothOfRelativeDimension n (compactificationStructureMap C) ∧
+    ¬ IsProper (compactificationStructureMap C) ∧
+    Nonempty (relativeFormsSheaf (compactificationStructureMap C) n ≅
+      SheafOfModules.unit C.totalSpace.ringCatSheaf)
+
+/--
+[source] Przyjalkowski2018v2
+[locator] Definition 3.5, Calabi--Yau condition
+[relation] Existential Calabi--Yau condition on a Laurent polynomial.
+[status] definition
+[scope] Includes the extension, dense torus inclusion, and its commutative diagram.
+-/
+def HasCalabiYauCompactification (f : LaurentAlgebra ℂ n) : Prop :=
+  ∃ C : RelativeCompactification f, IsCalabiYauCompactification C
+
+/--
+[source] Stacks0F41
+[locator] Theorem 38.33.8, Nagata compactification
+[relation] Ordinary relative compactification existence needed before imposing Calabi--Yau.
+[status] statement
+[scope] Makes no assertion that the canonical sheaf of this compactification is trivial.
+-/
+def relativeCompactificationExistsStatement (f : LaurentAlgebra ℂ n) : Prop :=
+  Nonempty (RelativeCompactification f)
+
+/--
+[source] Stacks01W0
+[locator] Section 29.42, stability of properness under base change
+[relation] The fibers of a relative compactification are proper schemes over C.
+[status] statement
+[scope] Includes singular and nonreduced fibers.
+-/
+def compactificationFiberProperStatement {f : LaurentAlgebra ℂ n}
+    (C : RelativeCompactification f) (c : ℂ) : Prop :=
+  IsProper (rationalFiberStructureMap C.extension c)
+
+/--
+[source] Stacks01JO
+[locator] Section 26.17, pullback commutativity
+[relation] Fiber inclusion lies over the specified affine-line point.
+[status] statement
+[scope] Actual canonical projections of the categorical pullback.
+-/
+def rationalFiberCommutativityStatement {Y : Scheme.{u}}
+    (w : Y ⟶ affineLine k) (c : k) : Prop :=
+  pullback.fst w (affineLinePoint c) ≫ w =
+    rationalFiberStructureMap w c ≫ affineLinePoint c
+
+end Toric.PrzyjalkowskiGeometryStatements

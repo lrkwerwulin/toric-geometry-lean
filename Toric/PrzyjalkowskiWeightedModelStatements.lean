@@ -1,0 +1,438 @@
+module
+public import Toric.PrzyjalkowskiCompleteIntersectionStatements
+public import Mathlib.AlgebraicGeometry.Birational.Birational
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Localization.FractionRing
+
+/-!
+# The rank-one Hori--Vafa scheme and its rational chart
+
+Actual affine spectra, quotient rings, potentials and rational functions are
+constructed here. The torus equation is product u_j^(w_j) = 1. The positive
+blocks satisfy sum u_j = 1. The q = 1 specialization is intentional; it is
+not the arbitrary-Picard-rank parameterized Givental model.
+
+The rational coordinate substitutions use nonzero hypotheses when constructing
+units and the ideal-annihilation hypothesis when descending the algebra map.
+The corresponding nonvanishing, descent and birationality obligations are
+separately named proposition definitions. No missing theorem is installed as
+an axiom or hidden behind a freely chosen field isomorphism.
+-/
+
+@[expose] public noncomputable section
+open CategoryTheory AlgebraicGeometry
+namespace Toric.PrzyjalkowskiWeightedModelStatements
+open PrzyjalkowskiPeriodStatements PrzyjalkowskiCompleteIntersectionStatements
+
+/-- The number of original weighted homogeneous coordinates.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientVariableCount {k : ℕ} (D : WeightedBlockData k) : ℕ :=
+  Fintype.card (AmbientVariable D)
+
+/-- The finite coordinate enumeration before quotienting.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientVariableEnumeration {k : ℕ} (D : WeightedBlockData k) : AmbientVariable D ≃ Fin (ambientVariableCount D) :=
+  Fintype.equivFin (AmbientVariable D)
+
+/-- The exponent of an ambient torus variable.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientExponent {k : ℕ} (D : WeightedBlockData k) (v : AmbientVariable D) : Lattice (ambientVariableCount D) :=
+  Pi.single (ambientVariableEnumeration D v) 1
+
+/-- One original variable in the Laurent coordinate ring.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientMonomial {k : ℕ} (D : WeightedBlockData k) (v : AmbientVariable D) : LaurentAlgebra ℂ (ambientVariableCount D) :=
+  chi (ambientExponent D v)
+
+/-- The exact weighted exponent in the torus relation.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientWeightExponent {k : ℕ} (D : WeightedBlockData k) : Lattice (ambientVariableCount D) :=
+  ∑ i, ∑ j, (D.weight i j : ℤ) • ambientExponent D ⟨i,j⟩
+
+/-- The product-of-weighted-variables relation at q = 1.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaRelation {k : ℕ} (D : WeightedBlockData k) : LaurentAlgebra ℂ (ambientVariableCount D) :=
+  chi (ambientWeightExponent D) - 1
+
+/-- The affine equation for a positive block.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaBlockRelation {k : ℕ} (D : WeightedBlockData k) (i : Fin k) : LaurentAlgebra ℂ (ambientVariableCount D) :=
+  (∑ j, ambientMonomial D ⟨i.succ,j⟩) - 1
+
+/-- The actual ideal generated by the torus relation and all block equations.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaIdeal {k : ℕ} (D : WeightedBlockData k) : Ideal (LaurentAlgebra ℂ (ambientVariableCount D)) :=
+  Ideal.span ({horiVafaRelation D} ∪ Set.range (horiVafaBlockRelation D))
+
+/-- The coordinate algebra of the Hori--Vafa complete intersection.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+abbrev HoriVafaRing {k : ℕ} (D : WeightedBlockData k) : Type :=
+  LaurentAlgebra ℂ (ambientVariableCount D) ⧸ horiVafaIdeal D
+
+/-- The genuine quotient algebra homomorphism.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaQuotient {k : ℕ} (D : WeightedBlockData k) : LaurentAlgebra ℂ (ambientVariableCount D) →ₐ[ℂ] HoriVafaRing D :=
+  Ideal.Quotient.mkₐ ℂ (horiVafaIdeal D)
+
+/-- The residual sum as an element of the quotient ring.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaPotential {k : ℕ} (D : WeightedBlockData k) : HoriVafaRing D :=
+  horiVafaQuotient D (∑ j, ambientMonomial D ⟨0,j⟩)
+
+/-- The actual affine scheme, not merely a zero set on complex points.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaScheme {k : ℕ} (D : WeightedBlockData k) : Scheme :=
+  Spec (CommRingCat.of (HoriVafaRing D))
+
+/-- The structural morphism of the model over the complex numbers.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaStructureMap {k : ℕ} (D : WeightedBlockData k) : horiVafaScheme D ⟶ Spec (CommRingCat.of ℂ) :=
+  Spec.map (CommRingCat.ofHom (algebraMap ℂ (HoriVafaRing D)))
+
+/-- The potential as a morphism of schemes to the affine line.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaMorphism {k : ℕ} (D : WeightedBlockData k) : horiVafaScheme D ⟶ Spec (CommRingCat.of (Polynomial ℂ)) :=
+  Spec.map (CommRingCat.ofHom (Polynomial.aeval (horiVafaPotential D)).toRingHom)
+
+/-- The actual fraction field of the free Laurent algebra.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+abbrev WeightedFreeFractionField {k : ℕ} (D : WeightedBlockData k) : Type :=
+  FractionRing (LaurentAlgebra ℂ (blockVariableCount D))
+
+/-- The canonical embedding of the Laurent algebra into its fraction field.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def freeFraction {k : ℕ} (D : WeightedBlockData k) (p : LaurentAlgebra ℂ (blockVariableCount D)) : WeightedFreeFractionField D :=
+  algebraMap _ _ p
+
+/-- A free variable for a nonfinal entry, and one for the final entry.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def ambientNumerator {k : ℕ} (D : WeightedBlockData k) (v : AmbientVariable D) : LaurentAlgebra ℂ (blockVariableCount D) :=
+  if h : v.2.val < D.freeCount v.1 then
+    blockVariableMonomial D ⟨v.1, ⟨v.2.val,h⟩⟩ else 1
+
+/-- The distinguished residual variable obtained from the weighted monomial relation.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def eliminatedResidualCoordinate {k : ℕ} (D : WeightedBlockData k) : WeightedFreeFractionField D :=
+  freeFraction D ((∏ i : Fin k, blockLinearSum D i.succ ^ blockDegree D i.succ) *
+    chi (-weightedDenominatorExponent D))
+
+/-- The explicit weighted rational substitution into every original coordinate.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartCoordinate {k : ℕ} (D : WeightedBlockData k) (v : AmbientVariable D) : WeightedFreeFractionField D :=
+  if v.1 = 0 then
+    if v.2.val < D.freeCount v.1 then freeFraction D (ambientNumerator D v)
+    else eliminatedResidualCoordinate D
+  else freeFraction D (ambientNumerator D v) / freeFraction D (blockLinearSum D v.1)
+
+/-- All rational chart coordinates are nonzero, so they really define torus coordinates.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Well-definedness obligation for the following units construction.
+-/
+def chartCoordinatesNonzeroStatement {k : ℕ} (D : WeightedBlockData k) : Prop :=
+  ∀ v, chartCoordinate D v ≠ 0
+
+/-- Convert the proven-nonzero rational coordinates to units.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] The nonvanishing proof is an explicit argument, not a postulated field.
+-/
+def chartTorusPoint {k : ℕ} (D : WeightedBlockData k)
+    (h : ∀ v, chartCoordinate D v ≠ 0) : Torus (WeightedFreeFractionField D) (ambientVariableCount D) :=
+  fun i => Units.mk0 (chartCoordinate D ((ambientVariableEnumeration D).symm i))
+    (h ((ambientVariableEnumeration D).symm i))
+
+/-- The actual algebra homomorphism induced by the rational torus point.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartEvaluation {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0) :
+    LaurentAlgebra ℂ (ambientVariableCount D) →ₐ[ℂ] WeightedFreeFractionField D :=
+  AddMonoidAlgebra.lift ℂ (WeightedFreeFractionField D) (Lattice (ambientVariableCount D))
+    (torusEvaluation (chartTorusPoint D h))
+
+/-- The explicit substitution satisfies the weighted product relation.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartMonomialRelationStatement {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0) : Prop :=
+  chartEvaluation D h (horiVafaRelation D) = 0
+
+/-- The explicit substitution satisfies every positive block sum relation.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartBlockRelationStatement {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0) (i : Fin k) : Prop :=
+  chartEvaluation D h (horiVafaBlockRelation D i) = 0
+
+/-- The well-definedness target needed to descend through the quotient ideal.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartIdealAnnihilationStatement {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0) : Prop :=
+  ∀ p, p ∈ horiVafaIdeal D → chartEvaluation D h p = 0
+
+/-- The quotient chart map, with its exact ideal-annihilation proof required as input.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartQuotientEvaluation {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0)
+    (hI : ∀ p, p ∈ horiVafaIdeal D → chartEvaluation D h p = 0) :
+    HoriVafaRing D →ₐ[ℂ] WeightedFreeFractionField D :=
+  Ideal.Quotient.liftₐ (horiVafaIdeal D) (chartEvaluation D h) hI
+
+/-- The descended map is independent of the proof of the same annihilation proposition.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartQuotientEvaluationIndependenceStatement {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0)
+    (hI hJ : ∀ p, p ∈ horiVafaIdeal D → chartEvaluation D h p = 0) : Prop :=
+  chartQuotientEvaluation D h hI = chartQuotientEvaluation D h hJ
+
+/-- The quotient potential becomes precisely the weighted Laurent expression.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def chartPotentialComparisonStatement {k : ℕ} (D : WeightedBlockData k) (h : ∀ v, chartCoordinate D v ≠ 0)
+    (hI : ∀ p, p ∈ horiVafaIdeal D → chartEvaluation D h p = 0) : Prop :=
+  chartQuotientEvaluation D h hI (horiVafaPotential D) = freeFraction D (weightedBlockCandidate D)
+
+/-- The quotient has no zero divisors; needed before its fraction field is used as a field.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] An unproved well-definedness theorem target, not a global instance or axiom.
+-/
+def horiVafaDomainStatement {k : ℕ} (D : WeightedBlockData k) : Prop :=
+  IsDomain (HoriVafaRing D)
+
+/-- The canonical total fraction-ring construction of the quotient algebra.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] This becomes a field only under an actual IsDomain instance; that theorem is separately stated.
+-/
+abbrev HoriVafaFractionRing {k : ℕ} (D : WeightedBlockData k) : Type :=
+  FractionRing (HoriVafaRing D)
+
+/-- The inverse rational chart uses ratios to the final variable in each positive block.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] definition; actual mathematical object.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def inverseChartCoordinate {k : ℕ} (D : WeightedBlockData k) [IsDomain (HoriVafaRing D)]
+    (v : BlockVariable D) : HoriVafaFractionRing D :=
+  let u := algebraMap (HoriVafaRing D) (HoriVafaFractionRing D)
+      (horiVafaQuotient D (ambientMonomial D ⟨v.1,v.2.castSucc⟩))
+  if v.1 = 0 then u else u /
+    algebraMap (HoriVafaRing D) (HoriVafaFractionRing D)
+      (horiVafaQuotient D (ambientMonomial D ⟨v.1,Fin.last (D.freeCount v.1)⟩))
+
+/-- An actual function-field equivalence realizing the displayed coordinate formulas.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def weightedBirationalFunctionFieldStatement {k : ℕ} (D : WeightedBlockData k) [IsDomain (HoriVafaRing D)] : Prop :=
+  ∃ e : HoriVafaFractionRing D ≃ₐ[ℂ] WeightedFreeFractionField D,
+    (∀ v, e (algebraMap (HoriVafaRing D) (HoriVafaFractionRing D)
+      (horiVafaQuotient D (ambientMonomial D v))) = chartCoordinate D v) ∧
+    e (algebraMap (HoriVafaRing D) (HoriVafaFractionRing D) (horiVafaPotential D)) =
+      freeFraction D (weightedBlockCandidate D)
+
+/-- The quotient model and the free Laurent torus are birational over the complex numbers.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Uses Mathlib partial isomorphisms between dense open subschemes, not an uninterpreted birational predicate.
+-/
+def weightedBirationalSchemeStatement {k : ℕ} (D : WeightedBlockData k) : Prop :=
+  Scheme.BirationalOver (horiVafaStructureMap D)
+    (Spec.map (CommRingCat.ofHom (algebraMap ℂ (LaurentAlgebra ℂ (blockVariableCount D)))))
+
+/-- The affine model is an integral scheme.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Rank-one q = 1 model associated with explicit positive weighted block data.
+-/
+def horiVafaSchemeIntegralStatement {k : ℕ} (D : WeightedBlockData k) : Prop :=
+  IsIntegral (horiVafaScheme D)
+
+/-- The birational identification also respects the superpotentials.
+
+[source] Przyjalkowski2018v2; Przyjalkowski2011Weighted
+[locator] Definition 7.4 and formulas (7.26)-(7.27); arXiv:1003.5200v2 Theorem 9.
+[relation] explicit_scheme_and_rational_chart
+[status] statement; proposition defined, no proof supplied.
+[scope] Birationality is over the actual affine line, so a bare field isomorphism without the potential cannot satisfy the target.
+-/
+def weightedPotentialBirationalStatement {k : ℕ} (D : WeightedBlockData k) : Prop :=
+  ∃ e : (horiVafaScheme D).PartialIso
+      (Spec (CommRingCat.of (LaurentAlgebra ℂ (blockVariableCount D)))),
+    e.IsOver (horiVafaMorphism D)
+      (Spec.map (CommRingCat.ofHom (Polynomial.aeval (weightedBlockCandidate D)).toRingHom))
+
+end Toric.PrzyjalkowskiWeightedModelStatements
