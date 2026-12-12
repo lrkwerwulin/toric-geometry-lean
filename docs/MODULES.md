@@ -2,6 +2,9 @@
 
 [Home](../README.md) · [中文介绍](../README.zh-CN.md)
 
+> [!WARNING]
+> **This repository has received no human review.** The records below describe compiler checks only. See [research use and attribution](../SOURCES.md#research-use-and-attribution).
+
 The library contains 526 Lean source files. The public entry imports the 425 modules listed under FullBook. A further 100 files can be explored separately.
 
 **Matched** means the SHA-256 of this exact source file matched a stored per-module compilation record with exit code 0 at the initial publication. **Unrecorded** means no matching record was used. Neither label certifies that the file contains a proof of a cited mathematical statement. These labels are a snapshot, not a live CI result.

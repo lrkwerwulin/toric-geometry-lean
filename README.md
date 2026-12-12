@@ -2,6 +2,11 @@
 
 [中文介绍](README.zh-CN.md) · [Module index](docs/MODULES.md) · [Sources and credits](SOURCES.md)
 
+> [!WARNING]
+> **This repository has received no human review.** A successful Lean check alone cannot establish that a formal statement faithfully represents the mathematics in the cited source. Please verify the definitions, assumptions and conclusions independently before relying on them.
+
+The author permits anyone to use the author's original contributions as **raw research material without naming or crediting the author**. [Third-party licenses and attribution requirements](SOURCES.md#research-use-and-attribution) still apply.
+
 This library develops the mathematics of toric varieties in Lean 4, following David A. Cox, John B. Little and Henry K. Schenck, *Toric Varieties*. The aim is to make the objects, hypotheses and proofs reusable across chapters.
 
 **Work in progress.** The library contains definitions, formal statements and proofs. A definition of the form `def … : Prop` names a proposition. A proof of that proposition is a separate contribution. In particular, the name `FullBook` describes the scope of the entry module and does not imply that every result in the book has been stated or proved.

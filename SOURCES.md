@@ -1,5 +1,15 @@
 # Sources and credits
 
+## Research use and attribution
+
+The repository author permits anyone to use the author's original contributions as raw research material without attribution to the author or disclosure of the author's identity. This permission applies only to material the author has the right to license. Third-party materials retain their own terms, including any required attribution, copyright notices and license texts.
+
+任何人均可将本仓库中作者有权授权的原创内容用作原始研究素材，无需署名或注明作者身份。第三方材料的许可条款仍然有效，包括其中要求保留的署名、版权声明和许可文本。
+
+## Review status
+
+This repository has received no human review. Compiler records, automated checks and review terminology in individual source comments, including [the graded quotient provenance note](Toric/AxiomStacksGradedQuotient.lean), provide no evidence of human review of this repository.
+
 ## Mathematics
 
 The principal reference is David A. Cox, John B. Little and Henry K. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124, American Mathematical Society, 2011. See [the authors' book page and errata](https://dacox.people.amherst.edu/toric/). Additional mathematical sources are identified in module comments, including [The Stacks Project](https://stacks.math.columbia.edu/). Source locators in comments may refer to research notes, working bibliographies or coverage registers outside this distribution. The textbook, its TeX source and local build archives are not bundled.
@@ -13,7 +23,7 @@ The principal reference is David A. Cox, John B. Little and Henry K. Schenck, *T
   - [Internal Hom](Toric/FullBook/InternalHomCore.lean) adapts the internal Hom construction for presheaves.
   - [Sheaf cohomology](Toric/PrzyjalkowskiSheafCohomologyStatements.lean) and [stable-map families](Toric/PrzyjalkowskiStableMapFamilyStatements.lean) describe their respective adaptations.
 
-The bundled third-party license applies to the corresponding upstream material. No separate license for original contributions is specified in this initial release.
+The bundled Apache 2.0 license applies to the corresponding upstream material.
 
 ## Related Lean developments
 
