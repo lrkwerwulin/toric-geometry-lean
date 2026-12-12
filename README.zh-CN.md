@@ -1,10 +1,17 @@
+---
+msc: ["14M25", "13F65", "52B20", "68V20"]
+tags: ["formalization", "lean4", "toric-geometry"]
+---
+
 # 环面簇的 Lean 4 形式化
 
-[English](README.md) · [模块索引](docs/MODULES.md) · [来源与致谢](SOURCES.md) · [相关项目](#相关项目)
+[English](README.md) · [模块索引](docs/MODULES.md) · [来源与致谢](SOURCES.md)
 
 > [!WARNING]
 > **本仓库完全未经人工审查。**
 > 本项目由 GPT-6.1 Sol、GPT-6.2 Astra 和 GPT-6.3 Astra 制作并自行检验。
+
+**MSC2020** · `14M25` 环面簇 · `13F65` 环面环 · `52B20` 格多胞体 · `68V20` 数学形式化
 
 本项目基于 [Lean 4](https://github.com/leanprover/lean4) 和 [Mathlib](https://github.com/leanprover-community/mathlib4) 构建，部分模块直接采用或改编了 [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) 的代码。具体文件见[来源与致谢](SOURCES.md)。
 
@@ -30,24 +37,8 @@ lake build Toric
 - 原仿射入口保存在 [Toric.AffineEntry](Toric/AffineEntry.lean)。[标准射影空间](Toric/FullBook/StandardProjectiveSpaces.lean)可独立构建，尚未并入默认入口。
 - [模块索引](docs/MODULES.md)区分默认入口和独立文件。历史编译记录只说明当时编译器接受了对应文件，不能据此判定原书证明覆盖率。请对新签出的版本另外进行干净构建。
 
-## 相关项目
-
-| 项目 | 与本仓库的关系 |
-| --- | --- |
-| [Tau Ceti（TC）](https://github.com/TauCetiProject/TauCeti) | 其[环面几何库](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Geometry/Toric)涵盖锥、扇和环面簇。我们已向该项目提交下方两项改动。 |
-| [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) | 本仓库采用或改编了其中关于分次商环、深度和层的部分 Lean 代码。[来源与致谢](SOURCES.md)列出了具体文件、版本及许可证。 |
-| [The Stacks Project](https://stacks.math.columbia.edu/) | 交换代数和代数几何的数学参考资料。 |
-| [YaelDillies/toric](https://github.com/YaelDillies/toric) · [Formal Frontier](https://github.com/FormalFrontier/toric-ideals) · [Bondal–Thomsen](https://github.com/AxiomMath/BondalThomsen) | 三个独立的 Lean 项目，分别研究环面簇、环面理想和例外序列。 |
-
-### 向 Tau Ceti 提交的改动
-
-两项 PR 均对应 [Gröbner 几何路线图 §2.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/e792e2a93c885eb3cdbe1d0f856785bee7721cdc/TauCetiRoadmap/GroebnerGeometry/README.md#L403-L419)，使用 Tau Ceti 的原生定义。本仓库的构建不依赖 Tau Ceti。
-
-| 本仓库的相关模块 | Tau Ceti PR |
-| --- | --- |
-| [半群代数的表示](Toric/Presentation.lean) | [#58781](https://github.com/TauCetiProject/TauCeti/pull/58781) 证明单项式代换如何诱导环面理想商环之间的映射。 |
-| [单项式局部化](Toric/Localization.lean) | [#58783](https://github.com/TauCetiProject/TauCeti/pull/58783) 将半群代数映射延拓为群代数映射，证明这一构造保持恒等映射与复合。 |
-
 ## 参与方式
+
+我们向 [Tau Ceti（TC）](https://github.com/TauCetiProject/TauCeti) 提交了[环面理想的商环表示（#58781）](https://github.com/TauCetiProject/TauCeti/pull/58781)和[单项式局部化（#58783）](https://github.com/TauCetiProject/TauCeti/pull/58783)两项改动。
 
 建议每个 PR 围绕一条明确的数学目标。附上来源定位、前置条件、完整 Lean 声明名与本次构建命令。证明时保留命题原有范围，记录采用的约定及其与教材的差异。新增主要结论请说明 `#print axioms` 的检查结果。
