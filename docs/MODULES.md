@@ -3,7 +3,7 @@
 [Home](../README.md) · [中文介绍](../README.zh-CN.md)
 
 > [!WARNING]
-> **This repository has received no human review.** The records below describe compiler checks only. Original contributions are for [non-commercial research only](../LICENSE.md).
+> **This repository has received no human review.** The records below describe compiler checks only.
 
 The library contains 526 Lean source files. The public entry imports the 425 modules listed under FullBook. A further 100 files can be explored separately.
 

@@ -3,9 +3,9 @@
 [English](README.md) · [模块索引](docs/MODULES.md) · [来源与致谢](SOURCES.md)
 
 > [!WARNING]
-> **本仓库完全未经人工审查。** 即使 Lean 检查通过，形式化陈述也可能偏离原文。使用前请独立核对定义、假设和结论。
+> **本仓库完全未经人工审查。**
 
-**仅限非商业研究使用，禁止商用。** 任何人均可将本仓库的原创内容用作非商业研究的原始素材，无需署名或注明作者身份。详见[使用条款](LICENSE.md)和[第三方材料说明](SOURCES.md#research-use-and-attribution)。
+本项目基于 [Lean 4](https://github.com/leanprover/lean4) 和 [Mathlib](https://github.com/leanprover-community/mathlib4) 构建，部分模块直接采用或改编了 [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) 的代码。具体文件见[来源与致谢](SOURCES.md)。
 
 项目以 Cox、Little 和 Schenck 的《Toric Varieties》为主线，整理格、锥、扇、仿射与射影环面簇、除子、层和上同调等对象的定义、定理陈述与证明。
 

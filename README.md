@@ -3,9 +3,9 @@
 [中文介绍](README.zh-CN.md) · [Module index](docs/MODULES.md) · [Sources and credits](SOURCES.md)
 
 > [!WARNING]
-> **This repository has received no human review.** A successful Lean check alone cannot establish that a formal statement faithfully represents the mathematics in the cited source. Please verify the definitions, assumptions and conclusions independently before relying on them.
+> **This repository has received no human review.**
 
-**Non-commercial research only. Commercial use is prohibited.** You may use the author's original contributions as raw research material without naming or crediting the author. See the [terms of use](LICENSE.md) and [third-party licenses](SOURCES.md#research-use-and-attribution).
+This project builds on [Lean 4](https://github.com/leanprover/lean4) and [Mathlib](https://github.com/leanprover-community/mathlib4). Some modules include or adapt code from [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks). See [sources and credits](SOURCES.md) for the individual files.
 
 This library develops the mathematics of toric varieties in Lean 4, following David A. Cox, John B. Little and Henry K. Schenck, *Toric Varieties*. The aim is to make the objects, hypotheses and proofs reusable across chapters.
 

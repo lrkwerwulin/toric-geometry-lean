@@ -1,14 +1,6 @@
 # Sources and credits
 
-## Research use and attribution
-
-**Commercial use of the author's original contributions is prohibited.** You may use them as raw material for non-commercial research without author attribution. The [terms of use](LICENSE.md) apply only to material the author has the right to license. Third-party materials retain their own permissions and obligations, including any required attribution, copyright notices and license texts.
-
-**原创内容仅限非商业研究使用，禁止商用。** 将其用作非商业研究的原始素材时，无需署名或注明作者身份。[使用条款](LICENSE.md)仅适用于作者有权授权的内容。引用或改编自第三方的代码仍受原许可约束，须保留原许可要求的署名、版权声明和许可文本。
-
-## Review status
-
-This repository has received no human review. Compiler records, automated checks and review terminology in individual source comments, including [the graded quotient provenance note](Toric/AxiomStacksGradedQuotient.lean), provide no evidence of human review of this repository.
+**This repository has received no human review.** References to review in the provenance notes of individual modules, such as [the graded quotient construction](Toric/AxiomStacksGradedQuotient.lean), do not establish human review of this repository.
 
 ## Mathematics
 
@@ -23,7 +15,7 @@ The principal reference is David A. Cox, John B. Little and Henry K. Schenck, *T
   - [Internal Hom](Toric/FullBook/InternalHomCore.lean) adapts the internal Hom construction for presheaves.
   - [Sheaf cohomology](Toric/PrzyjalkowskiSheafCohomologyStatements.lean) and [stable-map families](Toric/PrzyjalkowskiStableMapFamilyStatements.lean) describe their respective adaptations.
 
-The bundled Apache 2.0 license applies to the corresponding upstream material.
+The bundled third-party license applies to the corresponding upstream material.
 
 ## Related Lean developments
 
