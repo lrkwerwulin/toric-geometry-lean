@@ -2,9 +2,9 @@
 
 ## Research use and attribution
 
-The repository author permits anyone to use the author's original contributions as raw research material without attribution to the author or disclosure of the author's identity. This permission applies only to material the author has the right to license. Third-party materials retain their own terms, including any required attribution, copyright notices and license texts.
+**Commercial use of the author's original contributions is prohibited.** You may use them as raw material for non-commercial research without author attribution. The [terms of use](LICENSE.md) apply only to material the author has the right to license. Third-party materials retain their own permissions and obligations, including any required attribution, copyright notices and license texts.
 
-任何人均可将本仓库中作者有权授权的原创内容用作原始研究素材，无需署名或注明作者身份。第三方材料的许可条款仍然有效，包括其中要求保留的署名、版权声明和许可文本。
+**原创内容仅限非商业研究使用，禁止商用。** 将其用作非商业研究的原始素材时，无需署名或注明作者身份。[使用条款](LICENSE.md)仅适用于作者有权授权的内容。引用或改编自第三方的代码仍受原许可约束，须保留原许可要求的署名、版权声明和许可文本。
 
 ## Review status
 
